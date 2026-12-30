@@ -1,6 +1,6 @@
 "use client";
 import { ClerkProvider } from "@clerk/nextjs";
-import { dark } from "@clerk/themes";
+import { dark } from "@clerk/ui/themes";
 import { ReactNode } from "react";
 
 interface ClerkWrapperProps {
@@ -8,16 +8,14 @@ interface ClerkWrapperProps {
 }
 
 export function ClerkWrapper({ children }: ClerkWrapperProps) {
-  const ClerkProviderComponent = ClerkProvider as any;
-
   return (
-    <ClerkProviderComponent
+    <ClerkProvider
       appearance={{
-        baseTheme: dark,
+        theme: dark,
       }}
       dynamic
     >
       {children}
-    </ClerkProviderComponent>
+    </ClerkProvider>
   );
 }

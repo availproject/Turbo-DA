@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   env: {
+    NEXT_PUBLIC_CLERK_JS_VERSION: "6.50.6",
     NEXT_PUBLIC_IMAGES_URL: process.env.NEXT_PUBLIC_IMAGES_URL,
   },
   images: {
