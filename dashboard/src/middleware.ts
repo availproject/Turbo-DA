@@ -1,5 +1,4 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { geolocation } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
 const isProtectedRoute = createRouteMatcher(["/dashboard(.*)"]);
@@ -12,7 +11,7 @@ export const deniedCountries = [
   "SY", // Syria
   "SD", // Sudan
   "SS", // South Sudan
-  // Regions
+  // CF-IPCountry alone cannot identify these subdivisions.
   "UA-43", // Crimea (using ISO 3166-2 code)
   "UA-14", // Donetsk (using ISO 3166-2 code)
   "UA-09", // Luhansk (using ISO 3166-2 code)
@@ -23,7 +22,7 @@ export default clerkMiddleware(async (auth, req) => {
     return;
   }
 
-  const { country } = geolocation(req);
+  const country = req.headers.get("cf-ipcountry")?.trim().toUpperCase();
 
   if (country && deniedCountries.includes(country)) {
     return NextResponse.redirect(new URL("/block", req.url));
